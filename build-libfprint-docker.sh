@@ -73,4 +73,15 @@ docker run --rm -it \
   "
 
 echo "[+] Build artifacts are in: $OUTPUT"
-echo "[+] Done."
+echo "[+] Docker build phase done."
+echo ""
+
+read -p "[?] Do you want to run the install script now? (Will prompt for sudo) [y/N] " -n 1 -r
+echo
+if [[ $REPLY =~ ^[Yy]$ ]]; then
+    echo "[+] Launching install script..."
+    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" &> /dev/null && pwd)"
+    sudo "$SCRIPT_DIR/install.sh"
+else
+    echo "[+] You can install later by running: sudo ./install.sh"
+fi
