@@ -11,14 +11,26 @@ mkdir -p "$OUTPUT"
 
 cd "$WORKDIR"
 
-echo "[+] Pulling Docker image (Ubuntu 24.04)..."
-docker pull ubuntu:24.04
+if command -v lsb_release &> /dev/null; then
+    UBUNTU_VERSION=$(lsb_release -rs)
+elif [ -f /etc/os-release ]; then
+    UBUNTU_VERSION=$(. /etc/os-release && echo "$VERSION_ID")
+fi
+
+if [ -z "$UBUNTU_VERSION" ]; then
+    UBUNTU_VERSION="23.10"
+    echo "[+] Warning: Could not detect Ubuntu version. \
+    Using default: ${UBUNTU_VERSION}"
+fi
+
+echo "[+] Pulling Docker image (Ubuntu ${UBUNTU_VERSION})..."
+docker pull ubuntu:${UBUNTU_VERSION}
 
 echo "[+] Running build container..."
 
 docker run --rm -it \
   -v "$WORKDIR:/work" \
-  ubuntu:24.04 \
+  ubuntu:${UBUNTU_VERSION} \
   bash -c "
     set -e
 
