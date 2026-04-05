@@ -11,16 +11,21 @@ mkdir -p "$OUTPUT"
 
 cd "$WORKDIR"
 
-if command -v lsb_release &> /dev/null; then
-    UBUNTU_VERSION=$(lsb_release -rs)
-elif [ -f /etc/os-release ]; then
-    UBUNTU_VERSION=$(. /etc/os-release && echo "$VERSION_ID")
-fi
+if [ -n "$1" ]; then
+    UBUNTU_VERSION="$1"
+    echo "[+] Using provided Ubuntu version: ${UBUNTU_VERSION}"
+else
+    if command -v lsb_release &> /dev/null; then
+        UBUNTU_VERSION=$(lsb_release -rs)
+    elif [ -f /etc/os-release ]; then
+        UBUNTU_VERSION=$(. /etc/os-release && echo "$VERSION_ID")
+    fi
 
-if [ -z "$UBUNTU_VERSION" ]; then
-    UBUNTU_VERSION="23.10"
-    echo "[+] Warning: Could not detect Ubuntu version. \
-    Using default: ${UBUNTU_VERSION}"
+    if [ -z "$UBUNTU_VERSION" ]; then
+        UBUNTU_VERSION="23.10"
+        echo "[+] Warning: Could not detect Ubuntu version. \
+        Using default: ${UBUNTU_VERSION}"
+    fi
 fi
 
 echo "[+] Pulling Docker image (Ubuntu ${UBUNTU_VERSION})..."
