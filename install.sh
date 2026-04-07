@@ -2,7 +2,8 @@
 
 set -e
 
-WORKDIR="$HOME/libfprint-build"
+USER_HOME=$(getent passwd "$SUDO_USER" | cut -d: -f6)
+WORKDIR="$USER_HOME/libfprint-build"
 OUTPUT="$WORKDIR/output"
 
 if [ "$EUID" -ne 0 ]; then 

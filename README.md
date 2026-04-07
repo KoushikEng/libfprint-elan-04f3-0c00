@@ -6,6 +6,11 @@ This repository contains a set of scripts to seamlessly build and install a patc
 
 To avoid cluttering your host system with build dependencies, the compilation happens entirely inside an ephemeral **Ubuntu Docker container**.
 
+## Prerequisites
+
+- Docker installed and running
+- sudo privileges
+
 ## ⚠️ Important Notes (don't skip)
 
 - **Experimental**: This does NOT guarantee your sensor works reliably.
@@ -16,7 +21,14 @@ To avoid cluttering your host system with build dependencies, the compilation ha
 
 ## Detailed Steps
 
-### 1. Build the driver
+### 1. Install fprintd and PAM module
+
+```bash
+sudo apt update
+sudo apt install fprintd libpam-fprintd
+```
+
+### 2. Build the driver
 
 Simply run the build script. By default, it automatically detects your host's Ubuntu version using `lsb_release` or `/etc/os-release` and matches the container base image accordingly.
 
@@ -26,7 +38,7 @@ Simply run the build script. By default, it automatically detects your host's Ub
 
 *(Optional: You can manually override the target container version by passing it as the first argument, e.g., `./build-libfprint-docker.sh 22.04`)*
 
-### 2. Install the driver
+### 3. Install the driver
 
 Once the Docker compilation is finished, the build script will interactively ask if you want to install it on your host machine.
 
@@ -45,7 +57,7 @@ sudo ldconfig
 sudo systemctl restart fprintd
 ```
 
-### 3. Test your sensor
+### 4. Test your sensor
 
 Try to enroll your fingerprint to ensure the daemon is actively picking up hardware calls:
 
@@ -54,7 +66,7 @@ fprintd-enroll
 fprintd-verify
 ```
 
-### 4. Enable Fingerprint Authentication
+### 5. Enable Fingerprint Authentication
 
 To allow unlocking your machine and authenticating `sudo` prompts with your fingerprint, update your host's Pluggable Authentication Modules (PAM):
 

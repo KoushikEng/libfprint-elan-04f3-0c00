@@ -80,7 +80,7 @@ read -p "[?] Do you want to run the install script now? (Will prompt for sudo) [
 echo
 if [[ $REPLY =~ ^[Yy]$ ]]; then
     echo "[+] Launching install script..."
-    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" &> /dev/null && pwd)"
+    SCRIPT_DIR="$(dirname "${BASH_SOURCE[0]}")"
     sudo "$SCRIPT_DIR/install.sh"
 else
     echo "[+] You can install later by running: sudo ./install.sh"
